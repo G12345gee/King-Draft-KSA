@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Camry Open Road</title>
+<meta name="claude:search" content="Open Road is a 3D open-world car driving game. Drive freely and finish short timed missions on keyboard or touch.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="hud"></div>
+<button id="gear" aria-label="Settings">⚙︎</button>
+<div id="menu" hidden>
+<label>Camera (C) <select id="view"><option value="default">Default</option><option value="near">Near</option><option value="far">Far</option><option value="drift">Drift / Hajwala</option><option value="driver">Driver seat</option></select></label>
+<button id="mode">Controls: buttons</button>
+<label>Handling (weight) <select id="handling"><option value="default">Default: heavy and stable</option><option value="drift">Drift: loose rear</option><option value="stunt">Stunt: light, two wheels</option></select></label>
+<label>Body colour <input id="paint" type="color" value="#8c1018"></label>
+<label>Wheel colour <input id="rims" type="color" value="#d0d4da"></label>
+<label>Window tint <input id="tint" type="range" min="10" max="95" value="55"></label>
+<button id="reset">Put car back on the road</button>
+<label>Atmosphere <select id="sky"><option value="sun">Sunshine</option><option value="rain">Rain</option><option value="night">Night</option></select></label>
+<label>Quality <select id="quality2"><option value="0">Low</option><option value="1" selected>Medium</option><option value="2">High</option></select></label>
+<label>Car sounds <input id="sfx" type="range" min="0" max="100" value="60"></label>
+<label>Rain sound <input id="rainvol" type="range" min="0" max="100" value="30"></label>
+<label>Radio <select id="station"><option value="off">Off</option><option value="0">Night Drive</option><option value="1">Desert FM</option><option value="files">My files</option></select></label>
+<label>Radio volume <input id="vol" type="range" min="0" max="100" value="50"></label>
+<label>Add my songs <input id="files" type="file" accept="audio/*,video/*,.mp3,.m4a,.mp4" multiple></label>
+<button id="next">Next song</button><div id="song"></div>
+</div>
+<div id="wheel" aria-label="Steering wheel"><svg viewBox="0 0 100 100" width="100%" height="100%" style="pointer-events:none">
+<defs><linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset="1" stop-color="#69707a"/></linearGradient></defs>
+<path d="M12 47Q32 40 50 41Q68 40 88 47L87 57Q68 56 60 64L57 88H43L40 64Q32 56 13 57Z" fill="url(#met)"/>
+<circle cx="50" cy="50" r="43" fill="none" stroke="#17181b" stroke-width="11"/>
+<circle cx="50" cy="50" r="43" fill="none" stroke="#777" stroke-width=".7" stroke-dasharray="2 2"/>
+<path d="M44 7H56" stroke="#e5222b" stroke-width="11"/>
+<circle cx="50" cy="53" r="17" fill="#202227" stroke="url(#met)" stroke-width="1.5"/>
+<circle cx="50" cy="53" r="5" fill="none" stroke="url(#met)" stroke-width="2"/></svg></div>
+<button class="b" data-k="Space" style="right:16px;margin-bottom:80px;font-size:14px">Drift</button>
+<button class="b" data-k="ArrowLeft" style="left:16px" aria-label="Left">◀</button>
+<button class="b" data-k="ArrowRight" style="left:96px" aria-label="Right">▶</button>
+<button class="b" data-k="ArrowUp" style="right:16px" aria-label="Gas">▲</button>
+<button class="b" data-k="ArrowDown" style="right:96px" aria-label="Brake">▼</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="model.js"></script>
+<script src="game.js"></script></body></html>
